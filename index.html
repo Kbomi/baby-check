@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>출산 준비물 체크리스트</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="setup-screen" class="screen setup-screen" aria-labelledby="setup-title">
+        <div class="top-visual" aria-hidden="true">
+          <div class="bag-shape">
+            <span class="bag-handle"></span>
+            <span class="bag-pocket"></span>
+            <span class="bag-check">✓</span>
+          </div>
+        </div>
+
+        <p class="eyebrow">출산가방부터 집 준비까지</p>
+        <h1 id="setup-title">출산 준비물,<br>내 상황에 맞게 볼게요</h1>
+        <p class="lead">분만 방식과 수유 계획이 아직 정해지지 않았어도 괜찮아요.</p>
+
+        <form id="setup-form" class="setup-form">
+          <fieldset class="choice-group">
+            <legend>분만 방식</legend>
+            <div class="chip-row" data-choice-group="birthMethod"></div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>조리원</legend>
+            <div class="chip-row" data-choice-group="postpartumCenter"></div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>수유 계획</legend>
+            <div class="chip-row" data-choice-group="feeding"></div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>출산 계절</legend>
+            <div class="chip-row" data-choice-group="season"></div>
+          </fieldset>
+
+          <button class="primary-button" type="submit">
+            <span aria-hidden="true">✓</span>
+            체크리스트 보기
+          </button>
+        </form>
+      </section>
+
+      <section id="checklist-screen" class="screen checklist-screen hidden" aria-labelledby="checklist-title">
+        <header class="app-header">
+          <button id="edit-profile-button" class="icon-button" type="button" title="내 상황 수정" aria-label="내 상황 수정">‹</button>
+          <div>
+            <p id="profile-label" class="eyebrow"></p>
+            <h1 id="checklist-title">준비물 체크리스트</h1>
+          </div>
+        </header>
+
+        <section class="progress-section" aria-label="준비 진행률">
+          <div>
+            <p class="progress-copy">준비 진행률</p>
+            <strong id="progress-title">0%</strong>
+            <span id="progress-detail">0개 중 0개 완료</span>
+          </div>
+          <div class="progress-ring" aria-hidden="true">
+            <span id="progress-ring-value">0%</span>
+          </div>
+        </section>
+
+        <p id="required-remaining" class="remaining-pill"></p>
+
+        <nav class="segmented" aria-label="중요도">
+          <button class="segment-button active" type="button" data-importance="required">꼭 필요한 것</button>
+          <button class="segment-button" type="button" data-importance="optional">있으면 좋은 것</button>
+        </nav>
+
+        <div id="category-filters" class="filter-strip" aria-label="카테고리"></div>
+
+        <ul id="checklist" class="checklist" aria-live="polite"></ul>
+
+        <div class="notice">
+          참고용 체크리스트예요. 병원·조리원 안내와 개인 건강 상태를 우선해 주세요.
+        </div>
+
+        <div class="bottom-actions">
+          <button id="share-button" class="secondary-button" type="button">
+            <span aria-hidden="true">↗</span>
+            공유
+          </button>
+          <button id="reset-button" class="secondary-button danger" type="button">
+            <span aria-hidden="true">↺</span>
+            초기화
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

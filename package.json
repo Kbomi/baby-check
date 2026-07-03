@@ -1,0 +1,11 @@
+{
+  "name": "baby-check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/checklist.js && node --check app.js",
+    "serve": "python3 -m http.server 4173"
+  }
+}
