@@ -4,6 +4,7 @@ import {
   filterChecklistItems,
   sortChecklistItems
 } from "./src/checklist.js";
+import { checklistData } from "./src/checklist-data.js";
 
 const STORAGE_KEY = "baby-check:v1";
 
@@ -92,15 +93,8 @@ async function init() {
   restoreState();
   renderSetupChoices();
   bindStaticEvents();
-
-  try {
-    const response = await fetch("./data/birth-supplies-checklist.json");
-    const data = await response.json();
-    state.items = data.items;
-    render();
-  } catch {
-    showToast("체크리스트 데이터를 불러오지 못했어요.");
-  }
+  state.items = checklistData.items;
+  render();
 }
 
 function restoreState() {
