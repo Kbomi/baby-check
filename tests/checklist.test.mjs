@@ -6,6 +6,7 @@ import {
   calculateProgress,
   createShareText,
   filterChecklistItems,
+  formatProfileLabel,
   sortChecklistItems
 } from "../src/checklist.js";
 
@@ -106,6 +107,28 @@ test("calculates visible progress and remaining required count", () => {
     percent: 67,
     requiredRemaining: 1
   });
+});
+
+test("formats checklist result profile labels with result-specific wording", () => {
+  assert.equal(
+    formatProfileLabel({
+      birthMethod: "c_section",
+      postpartumCenter: "going",
+      feeding: "mixed_feeding",
+      season: "winter"
+    }),
+    "제왕절개 · 조리원 감 · 혼합수유 · 겨울"
+  );
+
+  assert.equal(
+    formatProfileLabel({
+      birthMethod: "unknown",
+      postpartumCenter: "unknown",
+      feeding: "unknown",
+      season: "unknown"
+    }),
+    "미정 · 조리원 미정 · 수유 미정 · 미정"
+  );
 });
 
 test("creates compact Korean share text", () => {

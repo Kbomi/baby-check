@@ -9,6 +9,32 @@ const IMPORTANCE_RANK = {
   optional: 1
 };
 
+const PROFILE_LABELS = {
+  birthMethod: {
+    vaginal_birth: "자연분만",
+    c_section: "제왕절개",
+    unknown: "미정"
+  },
+  postpartumCenter: {
+    going: "조리원 감",
+    not_going: "조리원 안감",
+    unknown: "조리원 미정"
+  },
+  feeding: {
+    breastfeeding: "모유",
+    formula: "분유",
+    mixed_feeding: "혼합수유",
+    unknown: "수유 미정"
+  },
+  season: {
+    spring: "봄",
+    summer: "여름",
+    fall: "가을",
+    winter: "겨울",
+    unknown: "미정"
+  }
+};
+
 export function filterChecklistItems(items, filters = {}) {
   return items
     .filter((item) => matchesProfile(item, filters))
@@ -51,6 +77,19 @@ export function createShareText({ progress, profileLabel }) {
     `남은 필수 ${progress.requiredRemaining}개`,
     "참고용 체크리스트라 병원·조리원 안내를 먼저 확인해 주세요."
   ].join("\n");
+}
+
+export function formatProfileLabel(profile) {
+  return [
+    findProfileLabel("birthMethod", profile.birthMethod),
+    findProfileLabel("postpartumCenter", profile.postpartumCenter),
+    findProfileLabel("feeding", profile.feeding),
+    findProfileLabel("season", profile.season)
+  ].join(" · ");
+}
+
+function findProfileLabel(key, value) {
+  return PROFILE_LABELS[key][value] || PROFILE_LABELS[key].unknown;
 }
 
 function matchesProfile(item, profile) {

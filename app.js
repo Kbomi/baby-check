@@ -2,7 +2,8 @@ import {
   calculateProgress,
   createShareText,
   filterChecklistItems,
-  sortChecklistItems
+  formatProfileLabel,
+  sortChecklistItems,
 } from "./src/checklist.js";
 import { checklistData } from "./src/checklist-data.js";
 
@@ -12,26 +13,26 @@ const PROFILE_OPTIONS = {
   birthMethod: [
     { value: "vaginal_birth", label: "자연분만" },
     { value: "c_section", label: "제왕절개" },
-    { value: "unknown", label: "미정" }
+    { value: "unknown", label: "미정" },
   ],
   postpartumCenter: [
     { value: "going", label: "감" },
     { value: "not_going", label: "안 감" },
-    { value: "unknown", label: "미정" }
+    { value: "unknown", label: "미정" },
   ],
   feeding: [
     { value: "breastfeeding", label: "모유" },
     { value: "formula", label: "분유" },
     { value: "mixed_feeding", label: "혼합" },
-    { value: "unknown", label: "미정" }
+    { value: "unknown", label: "미정" },
   ],
   season: [
     { value: "spring", label: "봄" },
     { value: "summer", label: "여름" },
     { value: "fall", label: "가을" },
     { value: "winter", label: "겨울" },
-    { value: "unknown", label: "미정" }
-  ]
+    { value: "unknown", label: "미정" },
+  ],
 };
 
 const CATEGORY_OPTIONS = [
@@ -41,7 +42,7 @@ const CATEGORY_OPTIONS = [
   { value: "home", label: "집" },
   { value: "feeding", label: "수유" },
   { value: "seasonal", label: "계절" },
-  { value: "diaper_bag", label: "외출" }
+  { value: "diaper_bag", label: "외출" },
 ];
 
 const CONDITION_LABELS = {
@@ -52,14 +53,14 @@ const CONDITION_LABELS = {
   formula: "분유",
   mixed_feeding: "혼합",
   summer: "여름",
-  winter: "겨울"
+  winter: "겨울",
 };
 
 const DEFAULT_PROFILE = {
   birthMethod: "unknown",
   postpartumCenter: "unknown",
   feeding: "unknown",
-  season: "unknown"
+  season: "unknown",
 };
 
 const state = {
@@ -69,7 +70,7 @@ const state = {
   importance: "required",
   category: "all",
   checkedIds: new Set(),
-  expandedId: null
+  expandedId: null,
 };
 
 const elements = {
@@ -84,7 +85,7 @@ const elements = {
   progressRingValue: document.querySelector("#progress-ring-value"),
   requiredRemaining: document.querySelector("#required-remaining"),
   categoryFilters: document.querySelector("#category-filters"),
-  toast: document.querySelector("#toast")
+  toast: document.querySelector("#toast"),
 };
 
 init();
@@ -119,8 +120,8 @@ function saveState() {
       profile: state.profile,
       importance: state.importance,
       category: state.category,
-      checkedIds: [...state.checkedIds]
-    })
+      checkedIds: [...state.checkedIds],
+    }),
   );
 }
 
@@ -140,7 +141,8 @@ function bindStaticEvents() {
   document.addEventListener("click", (event) => {
     const choiceButton = event.target.closest("[data-profile-key]");
     if (choiceButton) {
-      state.profile[choiceButton.dataset.profileKey] = choiceButton.dataset.profileValue;
+      state.profile[choiceButton.dataset.profileKey] =
+        choiceButton.dataset.profileValue;
       renderSetupChoices();
       return;
     }
@@ -171,7 +173,10 @@ function bindStaticEvents() {
 
     const expandButton = event.target.closest("[data-expand-id]");
     if (expandButton) {
-      state.expandedId = state.expandedId === expandButton.dataset.expandId ? null : expandButton.dataset.expandId;
+      state.expandedId =
+        state.expandedId === expandButton.dataset.expandId
+          ? null
+          : expandButton.dataset.expandId;
       render();
     }
   });
@@ -183,11 +188,13 @@ function bindStaticEvents() {
     render();
   });
 
-  document.querySelector("#edit-profile-button").addEventListener("click", () => {
-    state.hasProfile = false;
-    saveState();
-    render();
-  });
+  document
+    .querySelector("#edit-profile-button")
+    .addEventListener("click", () => {
+      state.hasProfile = false;
+      saveState();
+      render();
+    });
 
   document.querySelector("#reset-button").addEventListener("click", () => {
     state.checkedIds.clear();
@@ -212,12 +219,19 @@ function render() {
   if (!state.hasProfile || state.items.length === 0) return;
 
   document.querySelectorAll("[data-importance]").forEach((button) => {
-    button.classList.toggle("active", button.dataset.importance === state.importance);
+    button.classList.toggle(
+      "active",
+      button.dataset.importance === state.importance,
+    );
   });
 
   const visibleItems = getVisibleItems();
   const allProfileItems = sortChecklistItems(
-    filterChecklistItems(state.items, { ...state.profile, importance: "all", category: "all" })
+    filterChecklistItems(state.items, {
+      ...state.profile,
+      importance: "all",
+      category: "all",
+    }),
   );
   const progress = calculateProgress(allProfileItems, state.checkedIds);
 
@@ -227,7 +241,9 @@ function render() {
   elements.progressRing.style.setProperty("--progress", `${progress.percent}%`);
   elements.progressRingValue.textContent = `${progress.percent}%`;
   elements.requiredRemaining.textContent =
-    progress.requiredRemaining === 0 ? "필수 준비물을 모두 체크했어요" : `남은 필수 준비물 ${progress.requiredRemaining}개`;
+    progress.requiredRemaining === 0
+      ? "필수 준비물을 모두 체크했어요"
+      : `남은 필수 준비물 ${progress.requiredRemaining}개`;
 
   renderCategoryFilters();
   renderChecklist(visibleItems);
@@ -251,7 +267,10 @@ function renderChecklist(items) {
       const checked = state.checkedIds.has(item.id);
       const expanded = state.expandedId === item.id;
       const tagHtml = item.conditions
-        .map((condition) => `<span class="tag">${CONDITION_LABELS[condition] || condition}</span>`)
+        .map(
+          (condition) =>
+            `<span class="tag">${CONDITION_LABELS[condition] || condition}</span>`,
+        )
         .join("");
 
       return `
@@ -268,13 +287,17 @@ function renderChecklist(items) {
               ${expanded ? "⌃" : "⌄"}
             </button>
           </div>
-          ${expanded ? `
+          ${
+            expanded
+              ? `
             <div class="item-detail">
               <p>${item.detail}</p>
               <p>${item.checkTip}</p>
               <div class="tag-row">${tagHtml}</div>
             </div>
-          ` : ""}
+          `
+              : ""
+          }
         </li>
       `;
     })
@@ -286,8 +309,8 @@ function getVisibleItems() {
     filterChecklistItems(state.items, {
       ...state.profile,
       importance: state.importance,
-      category: state.category
-    })
+      category: state.category,
+    }),
   );
 }
 
@@ -304,11 +327,15 @@ function toggleChecked(id) {
 
 async function shareChecklist() {
   const allProfileItems = sortChecklistItems(
-    filterChecklistItems(state.items, { ...state.profile, importance: "all", category: "all" })
+    filterChecklistItems(state.items, {
+      ...state.profile,
+      importance: "all",
+      category: "all",
+    }),
   );
   const text = createShareText({
     progress: calculateProgress(allProfileItems, state.checkedIds),
-    profileLabel: getProfileLabel()
+    profileLabel: getProfileLabel(),
   });
 
   if (navigator.share) {
@@ -331,16 +358,7 @@ async function shareChecklist() {
 }
 
 function getProfileLabel() {
-  return [
-    findLabel("birthMethod", state.profile.birthMethod),
-    findLabel("postpartumCenter", state.profile.postpartumCenter),
-    findLabel("feeding", state.profile.feeding),
-    findLabel("season", state.profile.season)
-  ].join(" · ");
-}
-
-function findLabel(key, value) {
-  return PROFILE_OPTIONS[key].find((option) => option.value === value)?.label || "미정";
+  return formatProfileLabel(state.profile);
 }
 
 function showToast(message) {
