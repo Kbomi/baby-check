@@ -1,15 +1,78 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <title>출산 준비물 체크리스트</title>
-    <link rel="stylesheet" href="./styles.css">
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-EV2XLJ9HQK"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-EV2XLJ9HQK");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="내 상황에 맞는 출산 준비물 체크리스트를 확인하고, 준비물을 놓치지 마세요."
+    />
+    <meta
+      name="keywords"
+      content="출산 준비물 가이드, 출산 가방, 출산 가방 준비, 출산 준비물, 출산, 체크리스트, 준비물, 출산 준비, 출산 계획, 출산전 육아용품 리스트, 출산 준비물 리스트, 출산 준비물 체크리스트, 출산 준비물 추천, 출산 준비물 필수, 출산 준비물 필수품, 출산 준비물 체크리스트 앱"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="출산 준비물 체크리스트" />
+    <meta name="theme-color" content="#3182f6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="출산 준비물 체크리스트" />
+    <meta
+      property="og:title"
+      content="출산가방:출산 준비물 체크리스트 - 출산 준비물 이제 놓치지 마세요"
+    />
+    <meta
+      property="og:description"
+      content="내 상황에 맞는 출산 준비물 체크리스트를 확인하고, 준비물을 놓치지 마세요."
+    />
+    <meta property="og:url" content="https://fit.kko-kkuri.com/" />
+    <meta
+      property="og:image"
+      content="https://fit.kko-kkuri.com/assets/brand/thumbnail.png"
+    />
+    <meta property="og:image:width" content="854" />
+    <meta property="og:image:height" content="503" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="출산가방:출산 준비물 체크리스트 - 출산 준비물 이제 놓치지 마세요"
+    />
+    <meta
+      name="twitter:description"
+      content="내 상황에 맞는 출산 준비물 체크리스트를 확인하고, 준비물을 놓치지 마세요."
+    />
+    <meta
+      name="twitter:image"
+      content="https://fit.kko-kkuri.com/assets/brand/thumbnail.png"
+    />
+    <title>
+      출산가방:출산 준비물 체크리스트 - 출산 준비물 이제 놓치지 마세요
+    </title>
+    <link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/brand/logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main class="app-shell">
-      <section id="setup-screen" class="screen setup-screen" aria-labelledby="setup-title">
+      <section
+        id="setup-screen"
+        class="screen setup-screen"
+        aria-labelledby="setup-title"
+      >
         <div class="top-visual" aria-hidden="true">
           <div class="bag-shape">
             <span class="bag-handle"></span>
@@ -19,8 +82,10 @@
         </div>
 
         <p class="eyebrow">출산가방부터 집 준비까지</p>
-        <h1 id="setup-title">출산 준비물,<br>내 상황에 맞게 볼게요</h1>
-        <p class="lead">분만 방식과 수유 계획이 아직 정해지지 않았어도 괜찮아요.</p>
+        <h1 id="setup-title">출산 준비물,<br />내 상황에 맞게 볼게요</h1>
+        <p class="lead">
+          분만 방식과 수유 계획이 아직 정해지지 않았어도 괜찮아요.
+        </p>
 
         <form id="setup-form" class="setup-form">
           <fieldset class="choice-group">
@@ -50,9 +115,21 @@
         </form>
       </section>
 
-      <section id="checklist-screen" class="screen checklist-screen hidden" aria-labelledby="checklist-title">
+      <section
+        id="checklist-screen"
+        class="screen checklist-screen hidden"
+        aria-labelledby="checklist-title"
+      >
         <header class="app-header">
-          <button id="edit-profile-button" class="icon-button" type="button" title="내 상황 수정" aria-label="내 상황 수정">‹</button>
+          <button
+            id="edit-profile-button"
+            class="icon-button"
+            type="button"
+            title="내 상황 수정"
+            aria-label="내 상황 수정"
+          >
+            ‹
+          </button>
           <div>
             <p id="profile-label" class="eyebrow"></p>
             <h1 id="checklist-title">준비물 체크리스트</h1>
@@ -73,16 +150,33 @@
         <p id="required-remaining" class="remaining-pill"></p>
 
         <nav class="segmented" aria-label="중요도">
-          <button class="segment-button active" type="button" data-importance="required">꼭 필요한 것</button>
-          <button class="segment-button" type="button" data-importance="optional">있으면 좋은 것</button>
+          <button
+            class="segment-button active"
+            type="button"
+            data-importance="required"
+          >
+            꼭 필요한 것
+          </button>
+          <button
+            class="segment-button"
+            type="button"
+            data-importance="optional"
+          >
+            있으면 좋은 것
+          </button>
         </nav>
 
-        <div id="category-filters" class="filter-strip" aria-label="카테고리"></div>
+        <div
+          id="category-filters"
+          class="filter-strip"
+          aria-label="카테고리"
+        ></div>
 
         <ul id="checklist" class="checklist" aria-live="polite"></ul>
 
         <div class="notice">
-          참고용 체크리스트예요. 병원·조리원 안내와 개인 건강 상태를 우선해 주세요.
+          참고용 체크리스트예요. 병원·조리원 안내와 개인 건강 상태를 우선해
+          주세요.
         </div>
 
         <div class="bottom-actions">
@@ -90,7 +184,11 @@
             <span aria-hidden="true">↗</span>
             공유
           </button>
-          <button id="reset-button" class="secondary-button danger" type="button">
+          <button
+            id="reset-button"
+            class="secondary-button danger"
+            type="button"
+          >
             <span aria-hidden="true">↺</span>
             초기화
           </button>
@@ -100,5 +198,22 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script type="module" src="./app.js"></script>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9140923520326778"
+      crossorigin="anonymous"
+    ></script>
+    <!-- 디스플레이-수평형-출산 체크리스트 -->
+    <ins
+      class="adsbygoogle"
+      style="display: block"
+      data-ad-client="ca-pub-9140923520326778"
+      data-ad-slot="3625296064"
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
   </body>
 </html>
